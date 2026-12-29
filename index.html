@@ -77,7 +77,17 @@ body.gv .mid,body.gv #k,body.gv #g{visibility:hidden}
 @media(min-aspect-ratio:21/20) and (min-height:481px){#gx .gb{flex-direction:row;flex-wrap:wrap;justify-content:center}}
 button,a,canvas{-webkit-touch-callout:none}button:focus,a:focus,canvas:focus{outline:none}.btn{transition:transform .18s,filter .18s}.btn:active{transform:scale(.96);filter:brightness(1.1)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media print{html,body{display:none!important}}
-</style></head><body>
+</style><script defer src="https://cloud.umami.is/script.js" data-website-id="02992ac9-58b2-4533-8025-d7c0e8784f35" data-domains="3rd-eco.github.io,latesort.github.io"></script>
+<script>
+/* visitor tracking (Umami): anonymous, and never allowed to break the page */
+var tkSeen={},tkQ=[];function tk(n,once){try{if(once){if(tkSeen[n])return;tkSeen[n]=1}if(window.umami)umami.track(n);else if(tkQ.length<40)tkQ.push(n)}catch(e){}}
+addEventListener('load',function(){try{if(window.umami)tkQ.splice(0).forEach(function(n){umami.track(n)})}catch(e){}});
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',v=a.dataset.v||'';
+if(a.id=='e1')tk('Entered with sound',1);else if(a.id=='e2')tk('Entered silently',1);else if(a.id=='g2')tk('Speak with us opened',1);else if(a.id=='dl')tk('Proposal downloaded');
+else if(h=='proposal.pdf')tk('Proposal opened as PDF');else if(h.indexOf('tel:')==0)tk('Phone number tapped');else if(h.indexOf('mailto:')==0)tk('Email tapped');
+else if(a.classList.contains('cp'))tk(v.indexOf('@')>0?'Email copied':'Phone number copied')}catch(_){}},true);
+</script>
+</head><body>
 <canvas id="c"></canvas><div id="g"></div><div id="f"></div>
 <div id="gate"><div class="gw"><div class="gt">3rd</div><div class="gs">The third party healthcare never had</div><div id="gb"><i></i></div><div id="gc"><button class="gl p" id="e1">Enter with sound</button><button class="gl" id="e2">Enter silently</button></div></div></div>
 <div id="hv"></div>
@@ -143,7 +153,7 @@ function thr(on){if(!AC||mute)return;if(on&&!TO){TO=AC.createOscillator();TF=AC.
 $('snd').onclick=e=>{mute=!mute;e.target.textContent=mute?'SOUND OFF':'SOUND ON';thr(false)};
 /* ===== renderer ===== */
 /* shown only when the 3D scene cannot start on this device */
-function noGL(){$('gate').style.cssText='overflow:auto;touch-action:pan-y';$('gate').innerHTML='<div class="gw" style="margin:auto"><div class="gt">3rd</div><div class="gs" style="margin-bottom:22px">The third party healthcare never had</div><p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:var(--fg)">The 3D experience couldn\u2019t start on this device, but you can still read the full proposal and reach us.</p><p style="margin:0"><a class="gl p" style="display:inline-block;text-decoration:none" href="proposal.pdf">See full proposal</a></p><p style="margin:26px 0 0;font-size:15px;line-height:2.4"><a style="color:var(--gold)" href="tel:+2349011256551">+234 901 125 6551</a><br><a style="color:var(--gold)" href="tel:+2348101079984">+234 810 107 9984</a><br><a style="color:var(--gold)" href="mailto:4malitybox@gmail.com">4malitybox@gmail.com</a></p><p style="margin:14px 0 0"><button onclick="location.reload()" style="pointer-events:auto;background:none;border:0;color:var(--dim);font:500 14px Inter,sans-serif;text-decoration:underline;padding:12px;cursor:pointer">Try 3D again</button></p></div>'}
+function noGL(){tk('3D unavailable',1);$('gate').style.cssText='overflow:auto;touch-action:pan-y';$('gate').innerHTML='<div class="gw" style="margin:auto"><div class="gt">3rd</div><div class="gs" style="margin-bottom:22px">The third party healthcare never had</div><p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:var(--fg)">The 3D experience couldn\u2019t start on this device, but you can still read the full proposal and reach us.</p><p style="margin:0"><a class="gl p" style="display:inline-block;text-decoration:none" href="proposal.pdf">See full proposal</a></p><p style="margin:26px 0 0;font-size:15px;line-height:2.4"><a style="color:var(--gold)" href="tel:+2349011256551">+234 901 125 6551</a><br><a style="color:var(--gold)" href="tel:+2348101079984">+234 810 107 9984</a><br><a style="color:var(--gold)" href="mailto:4malitybox@gmail.com">4malitybox@gmail.com</a></p><p style="margin:14px 0 0"><button onclick="location.reload()" style="pointer-events:auto;background:none;border:0;color:var(--dim);font:500 14px Inter,sans-serif;text-decoration:underline;padding:12px;cursor:pointer">Try 3D again</button></p></div>'}
 let ren;try{ren=new THREE.WebGLRenderer({canvas:$('c'),powerPreference:'high-performance'})}catch(e){noGL();throw e}
 let PRq=Math.min(devicePixelRatio||1,1.75);ren.setPixelRatio(PRq);ren.setClearColor(0x000000);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,300),pmrem=new THREE.PMREMGenerator(ren);
@@ -292,7 +302,7 @@ function cDown(e){au();
  else if(ch==2&&!ph&&cl==0){taps++;cl=1;cT=0;fx('clash',taps);prompt('')}
  else if(ch==3&&!ph){down=true;thr(true)}
 }
-function ecPick(i){{if(i<0)foc=-1;if(i>=0&&i!=foc){foc=i;pk[i]=1;fx('pick',i);wave(0,0,['#19C7B5','#FF6B57','#8B6CFF'][i],9);say(T4[i],['#3be0cd','#FF7F6B','#a58cff'][i]);if(pk[0]&&pk[1]&&pk[2]&&!ph){ph=1;prompt('');later(()=>play(['3rd does not take a cut. <b>We win only when both sides win.</b>','Trust becomes our compounding advantage.'],()=>ready('Continue')),rd(T4[i]))}}}}
+function ecPick(i){{if(i<0)foc=-1;if(i>=0&&i!=foc){foc=i;tk(['Tapped mPass','Tapped Givv','Tapped Incogno'][i],1);pk[i]=1;fx('pick',i);wave(0,0,['#19C7B5','#FF6B57','#8B6CFF'][i],9);say(T4[i],['#3be0cd','#FF7F6B','#a58cff'][i]);if(pk[0]&&pk[1]&&pk[2]&&!ph){ph=1;prompt('');later(()=>play(['3rd does not take a cut. <b>We win only when both sides win.</b>','Trust becomes our compounding advantage.'],()=>ready('Continue')),rd(T4[i]))}}}}
 addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
 addEventListener('pointerup',()=>{down=false;thr(false)});
 addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(ORDER[ORDER.indexOf(ch)+1]);if(e.key=='ArrowLeft')go(ORDER[ORDER.indexOf(ch)-1])});
@@ -346,7 +356,7 @@ let cb=0,ct=0,ch_held=false,open9=false,locks=0,lidA=0,rvOn=false;
 const money=document.createElement('div');money.id='m';$('s').before(money);
 function beat(h,p){const s=$('s');s.style.opacity=0;later(()=>{say('');say(h);s.style.opacity=1;if(p)prompt(p)},450)}
 function CRbeat(i){cb=i;ct=0;money.classList.toggle('on',i==2);beat(BT[i][1],BT[i][2]);if(i)prompt('');pedOn=i>=5;if(i==5){wave(0,0,'#F5C46B',11);fx('pick',1);rvOn=false;later(()=>{if(cb==5&&!rvOn)prompt('Tap to reveal the layers of credibility')},3400)}}
-function CRopen(){if(open9)return true;open9=true;locks=9;RLset();fnOn=true;fnA=0;FN.visible=FNL.visible=true;gold.emissiveIntensity=3;slat2.emissiveIntensity=.8;fx('reveal');flash(.7);shk=.6;wave(0,0,'#F5C46B',14);money.classList.remove('on');prompt('Nine of nine layers locked');beat('The crate is open. <b>Pledged becomes proven.</b>');$('n').textContent='Continue';return false}
+function CRopen(){if(open9)return true;tk('Crate opened',1);open9=true;locks=9;RLset();fnOn=true;fnA=0;FN.visible=FNL.visible=true;gold.emissiveIntensity=3;slat2.emissiveIntensity=.8;fx('reveal');flash(.7);shk=.6;wave(0,0,'#F5C46B',14);money.classList.remove('on');prompt('Nine of nine layers locked');beat('The crate is open. <b>Pledged becomes proven.</b>');$('n').textContent='Continue';return false}
 const _enter=enter;enter=function(i){_enter(i);RL.style.display=RS.style.display=i==6?'block':'none';CR.visible=i==6||zm==2;money.classList.remove('on');$('s').style.opacity=1;if(i!=6)return;L.visible=false;hw=4.7;fit();ls=0;lsT=0;litT=.8;open9=false;locks=0;pedOn=false;pedA=0;fnOn=false;fnA=0;FN.visible=FNL.visible=false;FN.scale.setScalar(1);gold.emissiveIntensity=.25;slat2.emissiveIntensity=0;PED.visible=false;beam.material.opacity=0;[slate,slat2,gold,glowM].forEach(m=>{m.opacity=1;m.transparent=false});rvOn=false;RLset();lidA=0;lid.rotation.x=0;rings.forEach(r=>r.scale.setScalar(.001));CRbeat(0)};
 addEventListener('pointerdown',e=>{if(e.target.id=='c'){ch_held=true;if(ch==6&&cb==5&&!rvOn&&!open9){rvOn=true;ct=0;prompt('');fx('pick',2)}}});['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,()=>ch_held=false));
 function CRtick(dt){if(ch!=6&&zm!=2)return;if(ch!=6)money.classList.remove('on');
@@ -465,7 +475,7 @@ const openDlg=GVopen;
 const rdr=$('rd'),PDFU='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';let pdf=null,pdfBuf=null,rzi=0,rio=null,ploading=0;
 const loadJS=u=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 function closeRd(){rdr.classList.remove('on');document.body.classList.remove('rd');RDon=false;sndFade(true);fit();if(loopOff){loopOff=false;requestAnimationFrame(ms=>{lt=ms*.001;loop(ms)})}GVopen()}
-async function openRd(){rdr.classList.add('on');document.body.classList.add('rd');RDon=true;sndFade(false);GV.on=false;GVg.visible=false;document.body.classList.remove('gv');setTimeout(()=>{if(RDon){ren.setSize(4,4,false);comp.setSize(4,4);HT[cur]&&HT[cur].dispose()}},60);if(pdf||ploading)return;ploading=1;const st=$('rst');st.textContent='Loading proposal…';
+async function openRd(){tk('Proposal opened',1);rdr.classList.add('on');document.body.classList.add('rd');RDon=true;sndFade(false);GV.on=false;GVg.visible=false;document.body.classList.remove('gv');setTimeout(()=>{if(RDon){ren.setSize(4,4,false);comp.setSize(4,4);HT[cur]&&HT[cur].dispose()}},60);if(pdf||ploading)return;ploading=1;const st=$('rst');st.textContent='Loading proposal…';
  try{if(!window.pdfjsLib)await loadJS(PDFU+'pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=PDFU+'pdf.worker.min.js';const r=await fetch('proposal.pdf');if(!r.ok)throw Error('pdf');pdfBuf=await r.arrayBuffer();pdf=await pdfjsLib.getDocument({data:new Uint8Array(pdfBuf.slice(0))}).promise;const p1=await pdf.getPage(1),vp=p1.getViewport({scale:1}),pp=$('pp');pp.innerHTML='';
   for(let i=1;i<=pdf.numPages;i++){const w=document.createElement('div');w.className='pg';w.dataset.i=i;w.style.aspectRatio=vp.width+'/'+vp.height;pp.appendChild(w)}
   rio=new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting?drawPg(en.target):(en.target.innerHTML='',delete en.target.dataset.z)),{root:$('rb'),rootMargin:'70% 0px'});pp.querySelectorAll('.pg').forEach(w=>rio.observe(w));st.textContent=''}
@@ -538,7 +548,7 @@ function ECtick(dt){const G=ecG,R_=G.R,ro=G.ro,cy=G.cy,e=E4;e.in=Math.min(1,e.in
  addEventListener('pointerup',e=>{if(!E4.on)return;E4.on=0;const g=E4.g;if(ch!=4)return;drop();if(E4.m>10)return;ecPick(g);if(g>=0)return;const k=icn(e);if(k>=0){E4.ip[k]=1;eLn[k].b=1;vib(10);fx('acc',2);esSpark(10,2.2*ecG.R,'#ffe2a8');return}const s=spr();if(Math.hypot(s[0]-e.clientX,s[1]-e.clientY)<s[2]*1.1){E4.pu=1;esSpark(44,4*ecG.R);eLn.forEach(l=>l.b=1);vib(14);fx('acc',3);flash(.3);wave(0,ecG.cy,'#F5C46B',9)}});
  addEventListener('pointercancel',()=>{if(E4.on){E4.on=0;drop()}})}
 function CRforce(){if(open9)return;open9=true;locks=9;RLset();fnOn=true;fnA=1;FN.visible=FNL.visible=true;FN.scale.setScalar(1);gold.emissiveIntensity=.25;slat2.emissiveIntensity=0;[slate,slat2,gold,glowM].forEach(m=>{m.opacity=1;m.transparent=false});lidA=-2;lid.rotation.x=-2;pedOn=true;pedA=1;rings.forEach(r=>r.scale.setScalar(1));rvOn=true;money.classList.remove('on')}
-const _enterC=enter;enter=function(i){const fromCrate=ch==6;_enterC(i);if(i==5&&fromCrate&&zm==2)CRforce()};
+const _enterC=enter;enter=function(i){tk(i?'Reached '+CH[i]:'Reached opening',1);const fromCrate=ch==6;_enterC(i);if(i==5&&fromCrate&&zm==2)CRforce()};
 const ANG={1:[1.0,0,0],2:[2.4,0,0],3:[3.7,0,0],4:[1.7,0,0],6:[2.9,0,0]},yy=u=>((u-.75)*TAU+TAU*2)%TAU,ANU={1:[.12,.70],2:[.24,.90],3:[.62,.95],4:[.93,.62],6:[.62,.96]},ANL={};
 Object.keys(ANG).forEach(k=>{ANG[k][1]=yy(ANU[k][0]);ANG[k][2]=yy(ANU[k][1])});
 const _enterA=enter;enter=function(i){if(ANG[i]){let n;do{n=Math.floor(R()*3)}while(n===ANL[i]&&Math.random()<.9);ANL[i]=n;YAW[i]=ANG[i][n];if(i==4)YAW[4]=ANG[4][n]}_enterA(i)};
